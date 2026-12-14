@@ -21,3 +21,9 @@ def test_delete_user(db):
     db.add_user(2, "Boska")
     db.delete_user(2)
     assert db.get_user(2) is None
+
+def test_delete_nonexistent_user_keeps_existing_users(db):
+    db.add_user("1", "Stephane")
+    db.delete_user("999")
+    assert db.get_user("999") is None
+    assert db.get_user("1") == "Stephane"
