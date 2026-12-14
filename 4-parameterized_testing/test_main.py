@@ -1,5 +1,5 @@
 import pytest
-from main import in_prime
+from main import is_prime
 
 
 @pytest.mark.parametrize(
@@ -15,5 +15,5 @@ from main import in_prime
         (25, False),
     ],
 )
-def test_in_prime(num, expected): # parameters
-    assert in_prime(num) == expected
+def test_is_prime(num, expected): # parameters
+    assert is_prime(num) == expected
