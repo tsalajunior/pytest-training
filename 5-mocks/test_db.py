@@ -1,13 +1,22 @@
+import sqlite3
+import pytest
 from db import save_user
 
 
-def test_save_user(mocker):
-    mock_conn = mocker.patch("sqlite3.connect")
-    mock_cursor = mock_conn.return_value.cursor.return_value
+@pytest.fixture
+def memory_db(mocker):
+    # Crée une vraie base en mémoire et prépare la table users
+    conn = sqlite3.connect(":memory:")
+    conn.execute("CREATE TABLE users (name TEXT, age INTEGER)")
 
+    # Redirige sqlite3.connect("users.db") vers cette base en mémoire
+    mocker.patch("sqlite3.connect", return_value=conn)
+    yield conn
+    conn.close()
+
+
+def test_save_user_in_memory(memory_db):
     save_user("Stephane", 28)
 
-    mock_conn.assert_called_once_with("users.db")
-    mock_cursor.execute.assert_called_once_with(
-        "INSERT INTO users (name, age) VALUES (?, ?)", ("Stephane", 28)
-    )
+    row = memory_db.execute("SELECT name, age FROM users").fetchone()
+    assert row == ("Stephane", 28)
