@@ -20,3 +20,8 @@ def test_save_user_in_memory(memory_db):
 
     row = memory_db.execute("SELECT name, age FROM users").fetchone()
     assert row == ("Stephane", 28)
+
+"""
+En pratique, on utilise souvent un mock pour un test unitaire rapide centré sur la logique d'appel, 
+et :memory: (ou une base de test jetable) quand on veut valider que les requêtes SQL fonctionnent vraiment ensemble.
+"""
